@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE BYLINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0e0c; --paper: #f5f0e8; --paper2: #ede8df;
+    --accent: #c8392b; --muted: #6b6560; --rule: #0f0e0c;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  .masthead { border-bottom: 3px double var(--rule); padding: 1rem 2.5rem 0; }
+  .masthead-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.75rem; border-bottom: 1px solid var(--rule); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .site-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1; text-align: center; padding: 0.5rem 0 0.25rem; }
+  .site-tagline { text-align: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--muted); padding-bottom: 1rem; }
+  .nav { display: flex; justify-content: center; gap: 2.5rem; padding: 0.6rem 0; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid var(--rule); }
+  .nav a:hover { color: var(--accent); }
+  .page { padding: 0 2.5rem 4rem; }
+  .featured-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; background: var(--ink); color: var(--paper); display: inline-block; padding: 3px 8px; margin-top: 2.5rem; margin-bottom: 1.5rem; }
+  .hero { display: grid; grid-template-columns: 1fr 1px 340px; gap: 0; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .hero-main { padding-right: 2.5rem; padding-top: 1.5rem; }
+  .hero-divider { background: var(--ink); margin: 1.5rem 0; }
+  .hero-side { padding-left: 2.5rem; padding-top: 1.5rem; }
+  .kicker { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .hero-headline { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.05; margin-bottom: 1rem; }
+  .hero-headline em { font-style: italic; color: var(--accent); }
+  .hero-body { font-size: 1rem; line-height: 1.75; color: #2a2825; max-width: 55ch; margin-bottom: 1.25rem; }
+  .byline-row { display: flex; align-items: center; gap: 1rem; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+  .byline-dot { color: var(--ink); }
+  .read-more { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 2px; transition: color 0.15s, border-color 0.15s; }
+  .read-more:hover { color: var(--accent); border-color: var(--accent); }
+  .side-card { padding: 1rem 0; border-top: 1px solid var(--ink); }
+  .side-card:last-child { border-bottom: 1px solid var(--ink); }
+  .side-headline { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin: 0.25rem 0 0.4rem; }
+  .side-snippet { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .section-rule { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1.5rem; }
+  .section-rule-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+  .section-rule-line { flex: 1; height: 1px; background: var(--ink); }
+  .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .article-card { padding: 1.25rem 1.5rem 1.5rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); cursor: pointer; transition: background 0.15s; }
+  .article-card:nth-child(3n) { border-right: none; }
+  .article-card:hover { background: var(--paper2); }
+  .card-number { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--paper2); line-height: 1; margin-bottom: -0.5rem; -webkit-text-stroke: 1px var(--ink); }
+  .card-kicker { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+  .card-headline { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem; }
+  .card-snippet { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.75rem; }
+  .card-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
+  .pullquote-band { background: var(--ink); color: var(--paper); padding: 3rem 2.5rem; margin: 2rem -2.5rem; text-align: center; }
+  .pullquote-band blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 2rem); font-style: italic; font-weight: 400; line-height: 1.45; max-width: 720px; margin: 0 auto 1rem; }
+  .pullquote-band cite { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #a09a8e; font-style: normal; }
+  .newsletter { border: 2px solid var(--ink); padding: 2rem 2.5rem; margin: 2.5rem 0 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
+  .newsletter-heading { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .newsletter-sub { font-size: 0.875rem; color: var(--muted); }
+  .newsletter-form { display: flex; gap: 0; border: 1.5px solid var(--ink); }
+  .newsletter-form input { border: none; background: transparent; padding: 0.6rem 1rem; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink); outline: none; width: 220px; }
+  .newsletter-form input::placeholder { color: var(--muted); }
+  .newsletter-form button { background: var(--ink); color: var(--paper); border: none; padding: 0.6rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.15s; }
+  .newsletter-form button:hover { background: var(--accent); }
+  footer { border-top: 3px double var(--ink); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+  footer strong { color: var(--ink); font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  @media (max-width: 860px) {
+    .masthead, .page, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-divider { display: none; }
+    .hero-side { padding-left: 0; border-top: 1px solid var(--ink); padding-top: 1.5rem; }
+    .article-grid { grid-template-columns: 1fr 1fr; }
+    .article-card:nth-child(3n) { border-right: 1px solid var(--ink); }
+    .article-card:nth-child(2n) { border-right: none; }
+    .newsletter { grid-template-columns: 1fr; }
+    .pullquote-band { margin: 2rem -1.25rem; }
+  }
+  @media (max-width: 560px) {
+    .article-grid { grid-template-columns: 1fr; }
+    .article-card { border-right: none !important; }
+    .masthead-top { flex-direction: column; gap: 4px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <span>Est. 2024 &mdash; Independent</span>
+    <span>Vol. III &nbsp;&bull;&nbsp; Issue 12</span>
+    <span id="date-out"></span>
+  </div>
+  <h1 class="site-title">THE BYLINE</h1>
+  <p class="site-tagline">Words that press against the ordinary</p>
+  <nav class="nav">
+    <a href="#">Essays</a>
+    <a href="#">Culture</a>
+    <a href="#">Ideas</a>
+    <a href="#">Interviews</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="featured-label">Featured</div>
+  <section class="hero">
+    <div class="hero-main">
+      <div class="kicker">Long Read &mdash; Essay</div>
+      <h2 class="hero-headline">The <em>Quiet Art</em> of Changing Your Mind</h2>
+      <p class="hero-body">We celebrate conviction, but rarely examine the intellectual courage it takes to admit when we've been wrong. A meditation on the rarest skill in public life — and why it matters more than ever.</p>
+      <div class="byline-row">
+        <span>By <strong>Your Name</strong></span>
+        <span class="byline-dot">&bull;</span>
+        <span>May 9, 2026</span>
+        <span class="byline-dot">&bull;</span>
+        <span>12 min read</span>
+      </div>
+      <br />
+      <a href="#" class="read-more">Continue Reading &rarr;</a>
+    </div>
+    <div class="hero-divider"></div>
+    <aside class="hero-side">
+      <div class="side-card">
+        <div class="kicker">Culture</div>
+        <h3 class="side-headline">What We Lose When Everything Is Searchable</h3>
+        <p class="side-snippet">Memory, serendipity, and the strange grief of a perfectly indexed life.</p>
+      </div>
+      <div class="side-card">
+        <div class="kicker">Ideas</div>
+        <h3 class="side-headline">The Return of Slow Thinking</h3>
+        <p class="side-snippet">A generation raised on fast takes is quietly rediscovering depth — in books, in craft, in conversation.</p>
+      </div>
+      <div class="side-card">
+        <div class="kicker">Interview</div>
+        <h3 class="side-headline">Craft in the Age of the Algorithm</h3>
+        <p class="side-snippet">A candid conversation about making things that last.</p>
+      </div>
+    </aside>
+  </section>
+
+  <div class="section-rule">
+    <span class="section-rule-label">Recent Writing</span>
+    <div class="section-rule-line"></div>
+  </div>
+
+  <div class="article-grid">
+    <article class="article-card">
+      <div class="card-number">01</div>
+      <div class="card-kicker">Essay</div>
+      <h3 class="card-headline">On Living Inside Language</h3>
+      <p class="card-snippet">How the words we reach for shape the thoughts we're able to have — and the ones we quietly forfeit.</p>
+      <div class="card-meta">Apr 28 &nbsp;&middot;&nbsp; 8 min</div>
+    </article>
+    <article class="article-card">
+      <div class="card-number">02</div>
+      <div class="card-kicker">Culture</div>
+      <h3 class="card-headline">The City That Won't Let You Be Bored</h3>
+      <p class="card-snippet">A dispatch from a metropolis that mistakes stimulation for meaning, and the rare pockets of genuine quiet.</p>
+      <div class="card-meta">Apr 14 &nbsp;&middot;&nbsp; 6 min</div>
+    </article>
+    <article class="article-card">
+      <div class="card-number">03</div>
+      <div class="card-kicker">Ideas</div>
+      <h3 class="card-headline">Why Opinions Have an Expiry Date</h3>
+      <p class="card-snippet">Holding a position across years isn't loyalty — it's laziness wearing the costume of integrity.</p>
+      <div class="card-meta">Mar 31 &nbsp;&middot;&nbsp; 5 min</div>
+    </article>
+    <article class="article-card">
+      <div class="card-number">04</div>
+      <div class="card-kicker">Personal</div>
+      <h3 class="card-headline">Letters I Never Sent and What They Taught Me</h3>
+      <p class="card-snippet">A reflection on unsent words, withheld truths, and the strange mercy of paper that doesn't talk back.</p>
+      <div class="card-meta">Mar 18 &nbsp;&middot;&nbsp; 10 min</div>
+    </article>
+    <article class="article-card">
+      <div class="card-number">05</div>
+      <div class="card-kicker">Interview</div>
+      <h3 class="card-headline">The Novelist Who Refused the Internet</h3>
+      <p class="card-snippet">A conversation with a writer who unplugged a decade ago — and never looked back.</p>
+      <div class="card-meta">Mar 5 &nbsp;&middot;&nbsp; 14 min</div>
+    </article>
+    <article class="article-card">
+      <div class="card-number">06</div>
+      <div class="card-kicker">Essay</div>
+      <h3 class="card-headline">Attention Is the New Autobiography</h3>
+      <p class="card-snippet">What you choose to notice — and what you let blur — is the most intimate self-portrait you'll ever make.</p>
+      <div class="card-meta">Feb 20 &nbsp;&middot;&nbsp; 7 min</div>
+    </article>
+  </div>
+
+  <div class="pullquote-band">
+    <blockquote>"The hardest thing to write is the truth you've been circling around for years, waiting until you were brave enough to face it head-on."</blockquote>
+    <cite>&mdash; On the writing life</cite>
+  </div>
+
+  <div class="newsletter">
+    <div>
+      <div class="newsletter-heading">Stay in the margins</div>
+      <p class="newsletter-sub">New essays, occasional dispatches, and things worth reading — straight to your inbox.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="your@email.com" />
+      <button type="button">Subscribe</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>The Byline</strong>
+  <span>Written by hand &nbsp;&bull;&nbsp; Published with intention</span>
+  <span>&copy; 2026</span>
+</footer>
+
+<script>
+  const d = new Date();
+  document.getElementById('date-out').textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+</script>
+</body>
+</html>
